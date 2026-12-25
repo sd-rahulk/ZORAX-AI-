@@ -13,6 +13,8 @@
   function select(index){
     selected=index;elapsed=0;
     const example=examples[index];
+    const preset = new URLSearchParams({ goal: example.goal, context: example.copy });
+    document.getElementById('integration-plan').href = '/contact/#' + preset;
     document.getElementById('integration-workflow-category').textContent=example.category;
     document.getElementById('integration-workflow-copy').textContent=example.copy;
     const chain=document.getElementById('integration-chain');chain.replaceChildren();
@@ -38,12 +40,6 @@
     document.getElementById('integration-directory').hidden=expanded;
     browse.firstChild.textContent=expanded?'Browse apps ':'Hide apps ';
     browse.querySelector('span').textContent='';
-  });
-  // Existing onboarding opens first; this handler pre-fills the matching project brief.
-  document.getElementById('integration-plan').addEventListener('click',()=>{
-    const example=examples[selected];
-    document.querySelector('#brief-form [name=goal]').selectedIndex=example.goal;
-    document.querySelector('#brief-form [name=context]').value=example.copy;
   });
   media.addEventListener('change',updateMotion);
   document.addEventListener('visibilitychange',updateMotion);
