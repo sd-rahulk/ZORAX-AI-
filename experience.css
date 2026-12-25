@@ -464,3 +464,71 @@
   }
   .inner details::details-content {transition:none}
 }
+
+/* Contact links keep the destination readable throughout the transition. */
+.reach-us .reach { gap:clamp(18px,4vw,76px) }
+.reach-us .reach a {
+  position:relative;
+  border:0;
+  border-top:1px solid #ffffff38;
+  border-radius:0;
+  padding:26px 0;
+  background:none;
+  transform:none;
+  font-size:clamp(21px,2.6vw,42px);
+  letter-spacing:-.04em;
+  transition:color .35s;
+}
+.reach-us .reach a::after {
+  content:"";
+  position:absolute;
+  inset:-1px 0 auto;
+  height:2px;
+  background:linear-gradient(90deg,#99dedb,#bdd5ff,#ffc89f);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .55s cubic-bezier(.2,.75,.25,1);
+}
+.reach-us .reach a:is(:hover,:focus-visible)::after { transform:scaleX(1) }
+.reach-us .reach a:is(:hover,:focus-visible) { color:#acf3e8 }
+.reach-us .reach small {
+  position:relative;
+  height:1.5em;
+  line-height:1.5;
+  overflow:hidden;
+  transition:text-indent .35s;
+}
+.reach-us .reach small::after {
+  content:"Write to Elodie";
+  position:absolute;
+  inset:0;
+
+  text-indent:0;
+  transform:translateY(105%);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1);
+}
+.reach-us .reach a[href*="instagram"] small::after { content:"Find us on Instagram" }
+.reach-us .reach a:is(:hover,:focus-visible) small { text-indent:-10em }
+.reach-us .reach a:is(:hover,:focus-visible) small::after { transform:none }
+.reach-us .reach a b {
+  display:grid;
+  place-items:center;
+  border:1px solid #ffffff38;
+  border-radius:50%;
+  width:1.85em;
+  height:1.85em;
+  font-size:.78em;
+  transition:transform .4s,background .4s,color .4s;
+}
+.reach-us .reach a:is(:hover,:focus-visible) b {
+  background:#acf3e8;
+  color:#102239;
+  transform:rotate(45deg);
+}
+@media(max-width:800px) {
+  .reach-us .reach:not(.compact) { grid-template-columns:1fr; gap:0 }
+  .reach-us .reach a { padding:20px 0; font-size:clamp(16px,5vw,26px) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .reach-us .reach a, .reach-us .reach a *, .reach-us .reach a::after, .reach-us .reach small::after { transition:none }
+}

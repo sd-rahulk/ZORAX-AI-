@@ -18,9 +18,6 @@ let featureHover = false;
 const features = $$('.feature');
 function highlightFeature(index) {
   featureIndex = index;
-  const feature = features[index];
-  $('.feature-progress').style.width = `${feature.offsetWidth}px`;
-  $('.feature-progress').style.transform = `translateX(${feature.offsetLeft}px)`;
   features.forEach((item, i) => item.classList.toggle('active', i === index));
 }
 features.forEach((feature, index) => {
@@ -28,7 +25,7 @@ features.forEach((feature, index) => {
   feature.addEventListener('mouseleave', () => { featureHover = false; });
 });
 ZoraxMotion.every(document.querySelector('.hero-hold'), () => { if (!featureHover && motionAllowed() && innerWidth > 760 && !document.hidden) highlightFeature((featureIndex + 1) % features.length); }, 4000);
-window.addEventListener('resize', () => highlightFeature(featureIndex));
+
 highlightFeature(0);
 
 const scenarios = [
@@ -149,3 +146,79 @@ window.addEventListener('beforeunload', () => { if (briefUrl) URL.revokeObjectUR
   addEventListener('pageshow', scheduleNavigation);
   updateNavigation();
 })();
+
+// Animate the reflected light only while the brief is visible.
+const sky = onboarding.querySelector('canvas');
+const brush = sky.getContext('2d');
+let skyFrame;
+let sunset = .61;
+let targetSun = sunset;
+
+function paintSky(time) {
+  const width = sky.clientWidth;
+  const height = sky.clientHeight;
+  const scale = Math.min(devicePixelRatio, 2);
+  if (sky.width !== Math.round(width * scale) || sky.height !== Math.round(height * scale)) {
+    sky.width = Math.round(width * scale);
+    sky.height = Math.round(height * scale);
+  }
+  brush.setTransform(scale, 0, 0, scale, 0, 0);
+  brush.clearRect(0, 0, width, height);
+  const moving = motionAllowed();
+  const phase = moving ? time / 1400 : 0;
+  sunset += (targetSun - sunset) * .045;
+  const horizon = height * .665;
+  const x = width * (height < 320 ? .79 : sunset);
+  const radius = Math.min(width * .125, height * .126);
+  const y = horizon - radius * (.82 + .09 * Math.sin(phase));
+  const halo = brush.createRadialGradient(x,y,0,x,y,radius * 3);
+  halo.addColorStop(0, '#fff2c6');
+  halo.addColorStop(.36, '#ffb48499');
+  halo.addColorStop(1, '#ff987000');
+  brush.fillStyle = halo;
+  brush.fillRect(0,0,width,height);
+  brush.fillStyle = '#fff3d7';
+  brush.beginPath();
+  brush.arc(x,y,radius,0,Math.PI * 2);
+  brush.fill();
+
+  const water = brush.createLinearGradient(0,horizon,0,height);
+  water.addColorStop(0,'#6686a1');
+  water.addColorStop(.5,'#163452');
+  water.addColorStop(1,'#081324');
+  brush.fillStyle = water;
+  brush.fillRect(0,horizon,width,height-horizon);
+  for (let i = 0; i < 100; i++) {
+    const depth = i / 100;
+    const wave = Math.sin(i * 18 + phase * 1.5);
+    const shimmer = Math.cos(i * 7 + phase);
+    const row = horizon + depth ** 1.65 * height * .27;
+    const length = radius * (1.28 + shimmer * .7) * (1 - depth);
+    brush.globalAlpha = (1 - depth) ** 2 * .86;
+    brush.fillStyle = '#ffe1b7';
+    brush.fillRect(x - length/2 + wave * radius * depth,row,length,1);
+    brush.fillStyle = '#a9d6e8';
+    brush.fillRect(width * (.5 + wave * .48),row,width * .12,.6);
+  }
+  brush.globalAlpha = 1;
+  if (moving && onboarding.open) skyFrame = requestAnimationFrame(paintSky);
+}
+
+function refreshSky() {
+  cancelAnimationFrame(skyFrame);
+  if (onboarding.open && brush) paintSky(performance.now());
+}
+new ResizeObserver(refreshSky).observe(sky);
+new MutationObserver(refreshSky).observe(document.documentElement, { attributes:true, attributeFilter:['data-motion'] });
+reducedMotion.addEventListener('change', refreshSky);
+onboarding.addEventListener('close', () => cancelAnimationFrame(skyFrame));
+onboarding.addEventListener('pointermove', event => {
+  if (!motionAllowed()) return;
+  const bounds = onboarding.getBoundingClientRect();
+  targetSun = .45 + .26 * (event.clientX - bounds.left) / bounds.width;
+});
+$('#edit-brief').addEventListener('click', () => {
+  $('#brief-success').hidden = true;
+  $('#brief-form').hidden = false;
+  $('#brief-form input').focus();
+});
