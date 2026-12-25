@@ -7,19 +7,25 @@
   const media = matchMedia('(prefers-reduced-motion: reduce)');
   const systems = [
     {
-      label: 'SPEED 2 LEAD', prompt: 'Respond to a new enquiry.',
-      description: 'Illustrative Speed 2 Lead workflow: a new enquiry is received, a relevant response starts the conversation, and the lead is qualified for a call.',
-      statuses: ['01 / NEW ENQUIRY', '02 / CONVERSATION STARTED', '03 / A CLEAR NEXT STEP', '03 / A CLEAR NEXT STEP']
+      label: 'Speed 2 Lead',
+      description: 'Keith submits a preapproval question. Mia texts him 34 seconds later, asks about his plans and books a 4 PM call.',
+      chapters: [0, 4300, 7750, 14200],
+      captions: ['Website enquiry', 'First text · 34 seconds later', 'Finding a time', 'Call booked · Today at 4 PM'],
+      duration: 18800
     },
     {
-      label: 'LEAD REACTIVATION', prompt: 'Reconnect with a quiet lead.',
-      description: 'Illustrative Lead Reactivation workflow: dormant CRM contacts are reviewed, a relevant follow-up is sent, and a prospect replies to reopen the conversation.',
-      statuses: ['01 / QUIET CONTACTS', '02 / RELEVANT FOLLOW-UP', '03 / CONVERSATION REOPENED', '03 / CONVERSATION REOPENED']
+      label: 'Lead Reactivation',
+      description: 'Nina asked for a follow-up in December. Six weeks later she gets a personal text and books a call for Friday.',
+      chapters: [0, 4000, 7750, 14800],
+      captions: ['A reminder comes due', 'Six weeks later', 'Nina replies', 'Call booked · Friday at 11 AM'],
+      duration: 19300
     },
     {
-      label: 'AEO', prompt: 'Help my expertise get discovered.',
-      description: 'Illustrative Answer Engine Optimization workflow: a prospect asks a relevant question, an answer explains the topic, and your business is shown as an example source. This is a concept, not an actual AI engine result or a placement guarantee.',
-      statuses: ['01 / A RELEVANT QUESTION', '02 / EXPERTISE, UNDERSTOOD', '03 / YOUR BUSINESS, REFERENCED', '03 / YOUR BUSINESS, REFERENCED']
+      label: 'AEO',
+      description: 'A simulated AI search for first-time buyer help in Chicago surfaces a fictional local broker and cites its preapproval guide.',
+      chapters: [0, 3900, 8900, 10600],
+      captions: ['Local search', 'Generating an answer', 'Business found', 'Guide cited in the answer'],
+      duration: 15400
     }
   ];
   let selected = 0;
@@ -27,21 +33,35 @@
   let lastTick = performance.now();
   let demoVisible = true;
   let userPaused = false;
-  const duration = 12000;
+  const chapters = [...panel.querySelectorAll('.chapters i')];
+  const tracks = scenes.map(scene => ({
+    cues: [...scene.querySelectorAll('[data-at], [data-until]')],
+    fields: [...scene.querySelectorAll('[data-type]')]
+  }));
   try { userPaused = localStorage.getItem('zorax-motion') === 'paused'; } catch {}
   const motionActive = () => !media.matches && !userPaused;
 
   function drawDemo() {
     const system = systems[selected];
-    const settled = !motionActive();
-    const phase = settled ? 3 : elapsed < 2200 ? 0 : elapsed < 5200 ? 1 : elapsed < 8500 ? 2 : 3;
-    if(panel.dataset.phase!==String(phase))panel.dataset.phase=String(phase);
-    panel.querySelector('.demo-timeline-fill').style.transform=`scaleX(${settled?1:elapsed/duration})`;
-    const status=document.getElementById('demo-status');
-    if(status.textContent!==system.statuses[phase])status.textContent=system.statuses[phase];
-    const typedLength = settled ? system.prompt.length : Math.max(0, Math.floor((elapsed - 350) / 55));
-    const prompt=document.getElementById('demo-prompt-text'),text=system.prompt.slice(0,typedLength);
-    if(prompt.textContent!==text)prompt.textContent=text;
+    const time = media.matches ? system.duration : elapsed;
+    const track = tracks[selected];
+    for (const cue of track.cues) {
+      const hidden = time < Number(cue.dataset.at || 0) || time >= Number(cue.dataset.until || Infinity);
+      if (cue.hidden !== hidden) cue.hidden = hidden;
+    }
+    for (const field of track.fields) {
+      const { type, start, length = 620 } = field.dataset;
+      const progress = Math.max(0, Math.min(1, (time - Number(start)) / Number(length)));
+      const text = type.slice(0, Math.floor(type.length * progress));
+      if (field.textContent !== text) field.textContent = text;
+      field.classList.toggle('typing', progress > 0 && progress < 1);
+    }
+    const chapter = system.chapters.filter(start => time >= start).length - 1;
+    const status = document.getElementById('demo-status');
+    if (status.textContent !== system.captions[chapter]) status.textContent = system.captions[chapter];
+    chapters.forEach((dot, i) => dot.classList.toggle('current', i === chapter));
+    panel.classList.toggle('pressing', selected === 0 && time >= 3700 && time < 4300);
+    panel.classList.toggle('answered', selected === 2 && chapter > 0);
   }
 
   function updateMotion() {
@@ -52,8 +72,7 @@
     motionButton.title = motionButton.getAttribute('aria-label');
     motionButton.textContent = paused ? '▷' : 'Ⅱ';
     motionButton.disabled = media.matches;
-    const indicator = panel.querySelector('.prompt-run');
-    indicator.replaceChildren(document.createTextNode(paused ? 'PREVIEW' : 'IN MOTION'), document.createElement('i'));
+    document.getElementById('replay').disabled = media.matches;
     if (paused) document.getElementById('telemetry').style.transform = '';
     drawDemo();
   }
@@ -74,27 +93,10 @@
     panel.setAttribute('aria-labelledby', `tab-${index}`);
     document.getElementById('demo-system-label').textContent = systems[index].label;
     document.getElementById('demo-description').textContent = systems[index].description;
-    document.getElementById('demo-position').textContent = `0${index + 1} / 03`;
-    const appViews = [
-      { name: 'Inbox', count: '1 conversation', mode: 'AI assistant on' },
-      { name: 'Contacts', count: '3 contacts', mode: 'Reactivation on' },
-      { name: 'AI discovery', count: 'Answer preview', mode: 'Example result' }
-    ];
-    document.getElementById('app-view-name').textContent = appViews[index].name;
-    document.getElementById('app-view-count').textContent = appViews[index].count;
-    document.getElementById('app-view-mode').textContent = appViews[index].mode;
-    panel.querySelectorAll('[data-app-view]').forEach(button => {
-      const active = Number(button.dataset.appView) === index;
-      button.classList.toggle('selected', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
     drawDemo();
   }
 
   tabs.forEach(tab => tab.addEventListener('click', () => selectSystem(Number(tab.dataset.step))));
-  panel.querySelectorAll('[data-app-view]').forEach(button => {
-    button.addEventListener('click', () => selectSystem(Number(button.dataset.appView)));
-  });
   document.querySelector('.workflow-steps').addEventListener('keydown', event => {
     let next;
     if (['ArrowDown', 'ArrowRight'].includes(event.key)) next = (selected + 1) % 3;
@@ -111,9 +113,8 @@
     });
   });
   document.getElementById('replay').addEventListener('click', () => {
-    elapsed = 0;
-    lastTick = performance.now();
-    drawDemo();
+    if (userPaused) motionButton.click();
+    selectSystem(selected);
   });
   motionButton.addEventListener('click', () => {
     userPaused = !userPaused;
@@ -157,7 +158,7 @@
     const delta = Math.min(now - lastTick, 300);
     lastTick = now;
     if (!motionActive() || document.hidden || !demoVisible) return;
-    elapsed = (elapsed + delta) % duration;
+    elapsed = (elapsed + delta) % systems[selected].duration;
     drawDemo();
   }, 100);
 })();

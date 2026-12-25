@@ -181,48 +181,84 @@
         <button class="workflow-step" id="tab-2" role="tab" aria-selected="false" aria-controls="workflow-panel" tabindex="-1" data-step="2"><span class="step-num">03</span><div><span class="system-category">BECOME THE ANSWER</span><h3>AEO</h3><p>Answer Engine Optimization.<br>Make your expertise easier for AI to understand and cite.</p></div></button>
 
       </div>
-      <div class="workflow-visual system-cinema app-window" id="workflow-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-0" data-system="0" data-phase="0">
-        <div class="visual-bar app-titlebar"><span class="app-workspace"><svg><use href="#mark"/></svg><strong>Zorax</strong><span class="app-divider">/</span><span id="demo-system-label">SPEED 2 LEAD</span></span><span class="demo-controls"><span class="app-preview-badge">Demo workspace</span><button id="motion-toggle" aria-label="Pause animations" aria-pressed="false">Ⅱ</button><button id="replay" aria-label="Replay system demo">↻</button></span></div>
-        <p class="sr-only" id="demo-description">Illustrative Speed 2 Lead workflow: a new enquiry is received, a relevant response starts the conversation, and the lead is qualified for a call.</p>
-        <div class="app-body">
-          <nav class="app-rail" aria-label="Demo workspace views">
-            <span class="app-workspace-icon" aria-hidden="true">Z</span>
-            <button data-app-view="0" class="selected" aria-label="View Speed 2 Lead inbox" aria-pressed="true" title="Inbox"><svg><use href="#send"/></svg><span>Inbox</span></button>
-            <button data-app-view="1" aria-label="View Lead Reactivation contacts" aria-pressed="false" title="Contacts"><svg><use href="#flow"/></svg><span>Leads</span></button>
-            <button data-app-view="2" aria-label="View AEO discovery" aria-pressed="false" title="AI discovery"><svg><use href="#spark"/></svg><span>Discover</span></button>
-            <span class="app-rail-avatar" aria-hidden="true">ME</span>
-          </nav>
-          <div class="app-main">
-            <div class="app-viewbar"><div><span id="app-view-name">Inbox</span><span class="app-view-count" id="app-view-count">1 conversation</span></div><span class="app-automation-badge"><i></i> <span id="app-view-mode">AI assistant on</span></span></div>
-        <div class="demo-stage" aria-hidden="true">
-          <div class="demo-scene speed-scene" data-scene="0">
-            <div class="scene-heading"><span class="scene-eyebrow">Conversations <span class="app-path-divider">/</span> Jamie Lee</span><span class="scene-app">Website enquiry</span></div>
-            <div class="conversation-card">
-              <div class="conversation-contact"><span class="avatar">JL</span><div><strong>Jamie Lee</strong><span>New website enquiry</span></div><span class="contact-time">Today, 10:42 AM</span></div>
-              <div class="chat-bubble incoming"><span>Hi! Could you help us respond to new leads faster?</span><small>New enquiry received <span>✓</span></small></div>
-              <div class="chat-bubble outgoing phase-item" data-enter="1"><span class="ai-signature"><svg><use href="#mark"/></svg> Zorax AI</span><span>Absolutely. Where do your enquiries come from, and what happens after they arrive?</span><small>Conversation started <span>✓✓</span></small></div>
-              <div class="conversation-outcome phase-item" data-enter="2"><span class="outcome-check">✓</span><div><strong>A warm lead. A clear next step.</strong><span>Qualified enquiry → call invitation</span></div></div>
+      <div class="workflow-visual system-cinema app-window" id="workflow-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-0" data-system="0">
+        <div class="visual-bar app-titlebar"><span class="app-workspace"><svg><use href="#mark"/></svg><strong>Zorax</strong><span class="app-divider">/</span><span id="demo-system-label">SPEED 2 LEAD</span></span><span class="demo-controls"><span class="app-preview-badge">Simulation</span><button id="motion-toggle" aria-label="Pause animations" aria-pressed="false">Ⅱ</button><button id="replay" aria-label="Replay system demo">↻</button></span></div>
+        <p class="sr-only" id="demo-description"></p>
+        <div class="films" aria-hidden="true">
+          <div data-scene="0">
+            <div class="enquiry" data-until="4300">
+              <div class="broker"><span class="housemark">J</span> Juniper Key Home Loans</div>
+              <div class="paper">
+                <strong>Talk to a loan officer</strong>
+                <div class="fields">
+                  <div>Name<span data-type="Keith Morgan" data-start="180"></span></div>
+                  <div>Mobile<span data-type="(312) 555-0142" data-start="880"></span></div>
+                </div>
+                What can we help with?
+                <div class="question" data-type="Can I get preapproved before I start touring homes?" data-start="1540" data-length="1780"></div>
+                <div class="send-enquiry">Submit enquiry <span>→</span></div>
+                <small>By submitting, I agree to receive texts about my enquiry.</small>
+              </div>
             </div>
-            <div class="scene-caption"><span class="status-dot"></span> From new interest to a real conversation.</div>
+            <div class="thread" data-at="4300">
+              <div class="correspondent"><span class="housemark">J</span>Juniper Key <span>›</span></div>
+              <div class="messages">
+                <div data-at="4300" class="date">SMS · Today at 10:42 AM</div>
+                <div data-at="4650" class="inbound">Hey Keith, Mia at Juniper Key here. Yes, you can get preapproved before touring. Where are you looking?</div>
+                <div data-at="7750" class="outbound">Logan Square. Hoping to move in May.</div>
+                <div data-at="9950" class="inbound">Alex can walk you through it today at 2 or 4. Which works?</div>
+                <div data-at="12500" class="outbound">4 works for me!</div>
+                <div data-at="14200" class="inbound">You’re booked. Alex will call you at 4 PM Chicago time.</div>
+              </div>
+              <div class="composer"><span>＋</span><div>Text message <b>↑</b></div></div>
+            </div>
           </div>
-          <div class="demo-scene reactivate-scene" data-scene="1" hidden>
-            <div class="scene-heading"><span class="scene-eyebrow">Contacts <span class="app-path-divider">/</span> Reactivation queue</span><span class="scene-app">3 contacts</span></div>
-            <div class="reactivation-table"><div class="crm-table-head"><span>CONTACT</span><span>LAST CONTACT</span><span>STATUS</span></div><div><span><i class="avatar">AM</i> Alex Morgan</span><span>90 days ago</span><span class="crm-status status-changing"><b>Dormant</b><em>Replied</em></span></div><div><span><i class="avatar">SK</i> Sam Kim</span><span>60 days ago</span><span class="crm-status">Dormant</span></div><div><span><i class="avatar">RP</i> Riley Park</span><span>45 days ago</span><span class="crm-status">Dormant</span></div></div>
-            <div class="reactivation-message phase-item" data-enter="1"><span class="ai-signature"><svg><use href="#mark"/></svg> Zorax assistant <span class="app-message-recipient">→ Alex Morgan</span></span><p>Hi Alex, is improving your lead response still on the roadmap? Happy to pick up where we left off.</p><span class="message-sent">Personalized follow-up </span></div>
-            <div class="reconnect-reply phase-item" data-enter="2"><span class="avatar">AM</span><span>Actually, the timing is great. Let’s talk.</span></div>
+          <div data-scene="1" hidden>
+            <div class="lead-file" data-until="4000">
+              <div class="broker">Juniper Key Home Loans &nbsp; / &nbsp; Contacts</div>
+              <div class="paper">
+                <div class="initials">NR</div><strong>Nina Reyes</strong>
+                <div class="file-detail">Home purchase · Chicago</div>
+                <div class="file-note">Last conversation · 6 weeks ago</div>
+                <q>We’re waiting for our lease renewal. Could you check back in December?</q>
+                <div class="reminder" data-at="1850">↻ &nbsp; Follow up with Nina today</div>
+              </div>
+            </div>
+            <div class="thread" data-at="4000">
+              <div class="correspondent"><span class="housemark">J</span>Juniper Key Home Loans <span>›</span></div>
+              <div class="messages">
+                <div data-at="4000" class="date">Six weeks ago</div>
+                <div data-at="4000" class="outbound old">Could you check back in December?</div>
+                <div data-at="4000" class="date">SMS · Today at 9:18 AM</div>
+                <div data-at="4450" class="inbound">Hey Nina, Mia from Juniper Key here. Did you get your lease renewal, or should I check back later?</div>
+                <div data-at="7750" class="outbound">Just got it. Rent’s going up $300. We’re ready to look!</div>
+                <div data-at="10600" class="inbound">Want to compare buying with renewing? I have Friday at 11 or 3.</div>
+                <div data-at="13200" class="outbound">Friday at 11 please.</div>
+                <div data-at="14800" class="inbound">Friday at 11 AM Central is yours. I’ll send the invite now.</div>
+              </div>
+              <div class="composer"><span>＋</span><div>Text message <b>↑</b></div></div>
+            </div>
           </div>
-          <div class="demo-scene aeo-scene" data-scene="2" hidden>
-            <div class="scene-heading"><span class="scene-eyebrow">Discovery <span class="app-path-divider">/</span> Answer preview</span><span class="scene-app">Example query</span></div>
-            <div class="answer-search"><svg><use href="#spark"/></svg><span>How can I respond to new leads faster?</span><span>↵</span></div>
-            <div class="answer-card phase-item" data-enter="1"><div class="answer-view-tabs"><span>Answer</span><span>Sources <b>1</b></span></div><span class="ai-signature"><svg><use href="#spark"/></svg> Answer preview</span><p>A Speed 2 Lead system can help a business respond to enquiries, ask relevant questions, and connect interested prospects with the right next step.</p><div class="answer-skeleton"><i></i><i></i></div><div class="citation-card phase-item" data-enter="2"><span class="citation-mark"><svg><use href="#mark"/></svg></span><div><strong>Your business</strong><span>Source 1 · Lead response expertise</span></div></div></div>
-            <div class="aeo-process"><span>Clear content</span><i>→</i><span>Structured context</span><i>→</i><span>Discoverability</span></div>
+          <div data-scene="2" hidden>
+            <div class="discovery">
+              <div class="search-intro" data-until="3900"><span class="prism">✦</span>What are you looking for?</div>
+              <div class="ask"><span data-type="Who helps first-time buyers get preapproved in Logan Square, Chicago?" data-start="440" data-length="2900"></span><b>↑</b></div>
+              <div class="answer-sheet" data-at="3900">
+                <div class="answer-by"><span class="prism">✦</span> AI answer</div>
+                <div data-type="Try Juniper Key Home Loans. Their Logan Square team works with first-time buyers and can help you get preapproved before your first tour." data-start="4600" data-length="4200"></div>
+                <div class="local-match" data-at="8900">
+                  <div class="street"><span>●</span></div>
+                  <div><strong>Juniper Key Home Loans</strong>
+                    <div>Mortgage broker · Logan Square</div>
+                    <span>First-time buyer guide ↗</span>
+                  </div>
+                </div>
+                <div class="source-note" data-at="10600">Source · Juniper Key Home Loans / Preapproval guide</div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="demo-prompt"><span class="prompt-icon"><svg><use href="#spark"/></svg></span><span id="demo-prompt-text">Respond to a new enquiry.</span><span class="prompt-cursor" aria-hidden="true"></span><span class="prompt-run">IN MOTION <i></i></span></div>
-        <div class="demo-timeline" aria-hidden="true"><span class="demo-timeline-fill"></span></div>
-        <div class="demo-bottom"><span id="demo-status">01 / NEW ENQUIRY</span><span>ILLUSTRATIVE DEMO · <span id="demo-position">01 / 03</span></span></div>
-          </div>
-        </div>
+        <div class="film-foot"><span id="demo-status"></span><div class="chapters" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
       </div>
     </div>
     <div class="flow-ribbon" aria-hidden="true"><div class="ribbon-track">
