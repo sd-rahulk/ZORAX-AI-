@@ -2,7 +2,7 @@ body {background:radial-gradient(ellipse 80% 650px at 83% 0,#1c3854,transparent)
 main {margin:auto; width:min(1180px,89%); padding:clamp(52px,7vw,96px) 0}
 .intro h1 {max-width:17ch; font-size:clamp(46px,6vw,84px)}
 .intro p {font-size:clamp(19px,2vw,24px); max-width:47ch}
-.stories {margin-top:64px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px}
+.stories {margin-top:64px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px}
 .story {border-top:2px solid #9fcafa; padding:24px 0; display:flex; flex-direction:column; gap:18px}
 .story:hover {text-decoration:none; border-color:#a4e6d2}
 .story:hover strong {text-decoration:underline}
@@ -126,3 +126,7 @@ article .contents {border-block:1px solid var(--rule); margin:32px 0}
 article table {display:block; overflow-x:auto}
 article td,article th {padding-right:14px}
 article table td:last-child {white-space:normal}
+
+.sample-texts {display:grid; gap:10px; width:82%; position:relative; font-size:clamp(14px,1.2vw,18px)}
+.sample-texts span {justify-self:start; background:#233c56; padding:10px 16px; border-radius:18px 18px 18px 4px}
+.sample-texts span + span {justify-self:end; background:#b0e9e4; color:#102336; border-radius:18px 18px 4px}

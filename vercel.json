@@ -164,6 +164,21 @@
           "value": "index, follow"
         }
       ]
+    },
+    {
+      "source": "/blog/loan-officer-text-message-templates/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
     }
   ]
 }
