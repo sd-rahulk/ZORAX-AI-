@@ -179,6 +179,21 @@
           "value": "index, follow"
         }
       ]
+    },
+    {
+      "source": "/book-a-call/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
     }
   ]
 }
