@@ -2,6 +2,9 @@ const get = id => document.getElementById(id);
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 const dayFormat = new Intl.DateTimeFormat('en-US', {dateStyle:'full'});
 const timeFormat = new Intl.DateTimeFormat('en-US', {timeStyle:'short'});
+const context = new URLSearchParams(location.hash.slice(1)).get('context')?.slice(0, 300);
+const request = get('request');
+const feedback = get('status');
 const today = new Date();
 const first = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
 const limit = new Date(first);
@@ -27,8 +30,8 @@ function selectDay(date, button) {
   get('days').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
   button.setAttribute('aria-pressed', 'true');
   get('date-label').textContent = dayFormat.format(date);
-  get('request').removeAttribute('href');
-  get('request').setAttribute('aria-disabled', 'true');
+  request.disabled = true;
+  feedback.hidden = true;
   const slots = get('slots');
   slots.replaceChildren();
   slots.scrollTop = 0;
@@ -43,13 +46,23 @@ function selectDay(date, button) {
       const when = dayFormat.format(start) + ' at ' + time;
       get('date-label').textContent = when;
       const body = [
-        'Hi Elodie,', '',
+        'Hi Zorax,', '',
         'Could we schedule a 30-minute mortgage workflow review on ' + when + ' (' + zone + ')?',
         'UTC start: ' + start.toISOString(), '',
+        ...(context ? ['I’d like to discuss: ' + context, ''] : []),
         'Please confirm or suggest another time. Thanks!'
       ].join('\r\n');
-      get('request').href = 'mailto:elodie@zoraxai.com?subject=Mortgage%20workflow%20review&body=' + encodeURIComponent(body);
-      get('request').removeAttribute('aria-disabled');
+      feedback.hidden = true;
+      request.disabled = false;
+      request.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(body);
+          feedback.textContent = 'Copied. Paste the request into your Instagram message.';
+        } catch {
+          feedback.textContent = body;
+        }
+        feedback.hidden = false;
+      };
     });
     slots.append(slot);
   }

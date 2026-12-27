@@ -41,7 +41,7 @@ const scenarios = [
 function updateScenarioLink(index) {
   const goals = [0, 1, 2, 4, 4, 4, 4, 4, 4];
   const context = index === 8 ? '' : scenarios[index];
-  $('#scenario-plan').href = '/contact/#' + new URLSearchParams({ goal: goals[index], context });
+  $('#scenario-plan').href = '/book-a-call/#' + new URLSearchParams({ goal: goals[index], context });
 }
 updateScenarioLink(0);
 $$('[data-scenario]').forEach(button => button.addEventListener('click', () => {

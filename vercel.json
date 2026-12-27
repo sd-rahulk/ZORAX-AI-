@@ -151,21 +151,6 @@
       ]
     },
     {
-      "source": "/contact/",
-      "has": [
-        {
-          "type": "host",
-          "value": "zoraxai.com"
-        }
-      ],
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "index, follow"
-        }
-      ]
-    },
-    {
       "source": "/blog/loan-officer-text-message-templates/",
       "has": [
         {
@@ -194,6 +179,23 @@
           "value": "index, follow"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/contact",
+      "destination": "/book-a-call/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/book-a-call/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/book-a-call/",
+      "permanent": true
     }
   ]
 }
