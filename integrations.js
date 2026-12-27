@@ -14,7 +14,7 @@
     selected=index;elapsed=0;
     const example=examples[index];
     const preset = new URLSearchParams({ goal: example.goal, context: example.copy });
-    document.getElementById('integration-plan').href = '/contact/#' + preset;
+    document.getElementById('integration-plan').href = '/book-a-call/#' + preset;
     document.getElementById('integration-workflow-category').textContent=example.category;
     document.getElementById('integration-workflow-copy').textContent=example.copy;
     const chain=document.getElementById('integration-chain');chain.replaceChildren();

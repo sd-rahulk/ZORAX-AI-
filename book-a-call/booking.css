@@ -10,12 +10,12 @@ body {
 }
 header,nav,.brand,.month,.action {display:flex; align-items:center; justify-content:space-between}
 header,.booking {max-width:1060px; margin:auto; border:1px solid var(--line); background:#0b1625cc}
-header {padding:10px 14px 10px 22px; border-radius:60px; font-size:15px}
+header {padding:16px 26px; border-radius:60px; font-size:15px}
 .brand {font-size:21px; font-weight:700; letter-spacing:-.04em; gap:8px}
 nav {gap:32px}
 a {text-decoration:none; color:inherit}
 nav a:hover,.direct a,.tag,em,.brand svg {color:var(--mint)}
-.contact,#request {padding:12px 21px; border-radius:50px; background:var(--mint); color:#102235; font-weight:600}
+#request {padding:12px 21px; border-radius:50px; background:var(--mint); color:#102235; font-weight:600}
 .intro,.direct {text-align:center}
 .intro {padding:clamp(48px,6vw,90px) 0}
 h1,h2,p {margin:0}
@@ -44,7 +44,10 @@ button[aria-pressed="true"]:enabled {color:#0d1927; background:var(--mint)}
 .action {grid-column:1/-1; gap:22px; border-top:1px solid var(--line)}
 .action p {max-width:455px}
 #request {text-align:center}
-#request[aria-disabled="true"] {opacity:.5}
+#request:disabled {opacity:.5}
+#request:enabled:hover {background:#cffbf4}
+.action {flex-wrap:wrap}
+#status {flex-basis:100%; user-select:all; white-space:pre-line; overflow-wrap:anywhere}
 .direct {margin-top:28px}
 @media (prefers-reduced-motion:no-preference) {
   .intro,.booking {animation:enter .65s ease-out both}
@@ -60,9 +63,8 @@ button[aria-pressed="true"]:enabled {color:#0d1927; background:var(--mint)}
 }
 @media (max-width:680px) {
   nav {display:none}
-  header {padding:8px 10px 8px 15px}
+  header {justify-content:center; padding:10px}
   .brand {font-size:18px}
-  .contact {padding:10px 14px}
   .booking {grid-template-columns:100%}
   section,.action {padding:18px 14px}
   #slots {grid-template-columns:1fr 1fr; max-height:156px}
