@@ -1,0 +1,75 @@
+.broker-audience, .broker-change {
+  --mint: #a9ebe3;
+  color: var(--text);
+  padding-top: clamp(56px,7vw,110px);
+}
+.broker-heading, .broker-change {max-width: 1160px; margin-inline: auto}
+.broker-heading {display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-bottom:34px}
+.broker-heading > div {flex:1 1 460px}
+.broker-label, .broker-row h3, .broker-row strong {
+  font: 500 11px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .095em;
+  color:#b9cfe1;
+}
+.broker-label {margin:0 0 16px}
+.broker-label::before, .broker-rail li::before {
+  content:""; display:inline-block; width:6px; height:6px; border-radius:50%;
+  background:var(--mint); margin-right:12px; vertical-align:middle;
+}
+.broker-heading h2, .broker-change h2 {
+  margin:0; font-size:clamp(36px,4vw,64px); font-weight:600; line-height:1.02; letter-spacing:-.05em;
+}
+.broker-heading a, .broker-change > a {font-size:16px; color:var(--mint); font-weight:600}
+.broker-heading a:hover, .broker-change > a:hover {text-decoration:underline}
+.rail-toggle {width:42px; height:42px; border-radius:50%; border:1px solid var(--line); color:var(--mint)}
+.broker-rail ul {display:flex; flex-wrap:wrap; justify-content:center; list-style:none; margin:0; padding:0; gap:12px}
+.broker-rail {margin-top:16px}
+.broker-rail li {
+  padding:14px 24px; border-radius:40px; background:#aacbff10; border:1px solid #c3e5ff21;
+  font-size:clamp(15px,1.25vw,20px); font-weight:500; white-space:nowrap;
+}
+.broker-rail:last-child li::before {background:#a7baff}
+.broker-rail [aria-hidden] {display:none}
+.moving .broker-rail {
+  display:flex; overflow:hidden; margin-inline:calc(50% - 50vw);
+  mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent);
+}
+.moving .broker-rail ul {
+  display:flex; flex-wrap:nowrap; flex:none; width:max-content; min-width:100%; justify-content:space-around;
+  padding-right:12px; animation:broker-slide 46s linear infinite;
+}
+.moving .broker-rail:last-child ul {animation-direction:reverse; animation-duration:56s}
+.still .broker-rail ul, [data-motion="paused"] .broker-rail ul, [data-modal-open="true"] .broker-rail ul {animation-play-state:paused}
+@media (hover:hover) { .moving .broker-rail:hover ul {animation-play-state:paused} }
+@keyframes broker-slide {to {transform:translateX(-100%)}}
+.broker-change {padding-bottom:clamp(56px,7vw,110px)}
+.broker-change h2 {margin-bottom:40px}
+.broker-row {
+  display:grid; grid-template-columns:21% 1fr; gap:20px; padding:clamp(22px,3vw,38px);
+  margin-top:12px; border:1px solid #b5d6ef26; border-radius:20px;
+  background:linear-gradient(108deg,#a4dfff0a,transparent);
+}
+.broker-row:hover {border-color:#a9ebe360}
+.broker-row h3, .broker-row p {margin:0}
+.broker-row p {color:#aebcce; font-size:clamp(16px,1.25vw,19px); line-height:1.45}
+.broker-row p + p {margin-top:12px; color:var(--text); font-size:clamp(21px,2vw,29px); line-height:1.23; letter-spacing:-.025em; font-weight:600}
+.broker-row strong {display:inline-block; color:var(--mint); vertical-align:middle; margin-right:10px}
+.broker-change > a {display:inline-block; margin-top:28px}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion="paused"]) .broker-row.entered s {
+    text-decoration:none;
+    background:linear-gradient(#b9cde1,#b9cde1) left center / 100% 1px no-repeat;
+    box-decoration-break:clone; -webkit-box-decoration-break:clone;
+    animation:cross-off .6s ease-out;
+  }
+  html:not([data-motion="paused"]) .broker-row.entered p + p {animation:answer-in .5s .2s both}
+  @keyframes cross-off {from {background-size:0% 1px}}
+  @keyframes answer-in {from {opacity:.2; transform:translateY(9px)}}
+}
+@media (max-width:700px) {
+  .broker-row {grid-template-columns:1fr; gap:12px}
+  .broker-heading {gap:14px}
+  .broker-rail li {padding:11px 15px}
+  .broker-rail {margin-top:10px}
+}

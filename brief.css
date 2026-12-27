@@ -1,0 +1,50 @@
+.ecosystem-flow .signal-wave {
+  flex:1;
+  width:0;
+  height:40px;
+  stroke:#a8dbee;
+  stroke-width:1;
+  overflow:visible;
+}
+.ecosystem-flow { padding-block:20px 16px; gap:8px }
+.signal-wave path { opacity:.34; fill:none; vector-effect:non-scaling-stroke }
+.signal-wave .spark {
+  opacity:1;
+  stroke:#bcffef;
+  stroke-width:1.85;
+  stroke-dasharray:9 101;
+  stroke-linecap:round;
+}
+.signal-wave .spark:last-child { stroke:#c6ceff; stroke-dashoffset:-38 }
+.feature-strip { border-color:transparent }
+.feature-strip .feature::before {
+  content:"";
+  position:absolute;
+  width:40px;
+  height:40px;
+  left:-12px;
+  top:-12px;
+  background:radial-gradient(circle,#88e7f847,transparent 68%);
+  opacity:0;
+  transition:opacity .55s;
+}
+.feature-strip .feature.active::before { opacity:1 }
+.feature-strip .feature.active svg { color:#b5f4ed }
+@keyframes relay-signal { to { stroke-dashoffset:-110 } }
+@keyframes relay-pulse { 50% { transform:scale(1.16); filter:drop-shadow(0 0 5px #87ecff) } }
+@keyframes tick { 55% { transform:rotate(-80deg) } }
+@keyframes spin-globe { 50% { transform:rotateY(180deg) } to { transform:rotateY(360deg) } }
+@keyframes lift { 45% { transform:translateY(-4px) scale(1.2) } 72% { transform:translateY(1px) } }
+@keyframes nod { 35% { transform:rotate(-14deg) scale(.84) } 65% { transform:rotate(8deg) scale(1.23) } }
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion="paused"]) .signal-wave .spark { animation:relay-signal 3s ease-in-out infinite }
+  html:not([data-motion="paused"]) .signal-wave .spark:last-child { animation-delay:-.36s; stroke-dashoffset:0 }
+  .signal-wave:last-of-type .spark { animation-delay:1.4s !important }
+  .signal-wave:last-of-type .spark:last-child { animation-delay:1.04s !important }
+  html:not([data-motion="paused"]) .ecosystem-flow > svg:not(.signal-wave) { animation:relay-pulse 3s ease-in-out infinite }
+  html:not([data-motion="paused"]) .feature.active > svg { animation:var(--gesture,relay-pulse) 1s ease-in-out }
+  .feature:nth-child(2) { --gesture:tick }
+  .feature:nth-child(3) { --gesture:spin-globe }
+  .feature:nth-child(4) { --gesture:lift }
+  .feature:nth-child(5) { --gesture:nod }
+}
