@@ -44,7 +44,7 @@
 .ecosystem-flow>svg{width:24px;height:24px;color:var(--text)}
 .ecosystem-flow>i{height:1px;flex:1;background:var(--line);position:relative;overflow:hidden}
 .ecosystem-flow>i:after{content:'';position:absolute;width:25px;height:1px;left:0;top:0;background:var(--tone-b);animation:signal-travel 3s ease-in-out infinite}
-.growth-console .telemetry-footer{border-top:1px solid var(--line);padding-top:15px}
+
 .content-area{position:relative;isolation:isolate;overflow:clip}
 .workflow-section,.capabilities-section,.roi-section{position:relative;isolation:isolate}
 .workflow-section:before{content:'';position:absolute;inset:12% -20% -5% 28%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 72% 35%,rgba(var(--tone-a-rgb),.15),transparent 58%),radial-gradient(ellipse at 30% 65%,rgba(var(--tone-b-rgb),.08),transparent 60%)}

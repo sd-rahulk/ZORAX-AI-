@@ -6,9 +6,6 @@ const motionAllowed = () => !reducedMotion.matches && document.documentElement.d
 // Primary navigation is always visible; no theme or menu switches.
 document.documentElement.dataset.theme='navy';
 
-// Local clock in the growth-system preview.
-function updateTime() { $('#system-time').textContent = new Date().toLocaleTimeString('en-GB', { hour12: false }); }
-updateTime(); ZoraxMotion.every(document.querySelector('.hero-hold'), updateTime, 1000);
 $('#year').textContent = new Date().getFullYear();
 const telemetry = $('#telemetry');
 // Feature highlight tracks the actual grid or carousel geometry.
@@ -88,7 +85,7 @@ $('#privacy-done').addEventListener('click', () => $('#privacy-dialog').close())
 // One ordered source of truth for navigation: no stale observer entry wins.
 (() => {
   const links = [...document.querySelectorAll('.nav-pill a, #mobile-menu a')];
-  const ids = ['architecture', 'solutions', 'integrations', 'about'];
+  const ids = ['architecture', 'solutions', 'integrations'];
   let queued = false;
   function updateNavigation() {
     queued = false;
