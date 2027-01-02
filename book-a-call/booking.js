@@ -46,7 +46,7 @@ function selectDay(date, button) {
       const when = dayFormat.format(start) + ' at ' + time;
       get('date-label').textContent = when;
       const body = [
-        'Hi Zorax,', '',
+        'Hi Elodie,', '',
         'Could we schedule a 30-minute mortgage workflow review on ' + when + ' (' + zone + ')?',
         'UTC start: ' + start.toISOString(), '',
         ...(context ? ['I’d like to discuss: ' + context, ''] : []),
@@ -54,14 +54,12 @@ function selectDay(date, button) {
       ].join('\r\n');
       feedback.hidden = true;
       request.disabled = false;
-      request.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(body);
-          feedback.textContent = 'Copied. Paste the request into your Instagram message.';
-        } catch {
-          feedback.textContent = body;
-        }
+      request.onclick = () => {
+        const subject = 'Mortgage workflow review request — ' + when;
+        feedback.textContent = 'If your email app didn’t open, send this to elodie@zoraxai.com:\n\n' + body;
         feedback.hidden = false;
+        location.href = 'mailto:elodie@zoraxai.com?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
       };
     });
     slots.append(slot);
