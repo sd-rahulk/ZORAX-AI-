@@ -11,13 +11,14 @@
   </script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book a Mortgage Automation Call | Zorax AI</title>
-  <meta name="description" content="Request a 30-minute call with Zorax AI to review your mortgage lead follow-up, CRM routing and appointment booking workflow.">
+  <meta name="description" content="Book a 30-minute call with Zorax AI to review your mortgage lead follow-up, CRM routing and appointment booking workflow.">
   <link rel="canonical" href="https://zoraxai.com/book-a-call/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1726'/%3E%3Cpath d='M15 20h34L15 44h34' fill='none' stroke='%23f4efe6' stroke-width='6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="/book-a-call/booking.css">
   <script src="/book-a-call/booking.js" defer></script>
+  <script src="https://assets.calendly.com/assets/external/widget.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
@@ -35,34 +36,14 @@
       <h1>Where do your mortgage<br> leads <em>go quiet?</em></h1>
       <p>Bring one recent inquiry. We’ll walk through the first reply, the follow-up and how to get a call on the calendar.</p>
     </div>
-    <div class="booking" hidden>
-      <section class="summary">
-        <p class="tag">Zorax AI</p>
-        <h2>Mortgage workflow review</h2>
-        <p>30 minutes · Video call</p>
-        <p id="date-label" aria-live="polite"></p>
-        <p id="zone"></p>
-      </section>
-      <section class="dates" aria-label="Select a date">
-        <div class="month">
-          <button id="previous" aria-label="Previous month">‹</button>
-          <h2 id="month" aria-live="polite"></h2>
-          <button id="next" aria-label="Next month">›</button>
-        </div>
-        <div class="week" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
-        <div id="days"></div>
-      </section>
-      <section class="times" aria-label="Select a time">
-        <h2>Preferred time</h2>
-        <div id="slots"></div>
-      </section>
-      <div class="action">
-        <p id="instructions">Pick a time in your time zone, then send the email draft. Elodie will confirm your call by email.</p>
-        <button id="request" aria-describedby="instructions" disabled>Open email draft</button>
-        <output id="status" hidden></output>
-      </div>
-    </div>
-    <p class="direct"><a href="mailto:elodie@zoraxai.com">elodie@zoraxai.com ↗</a></p>
+    <section class="booking" aria-label="Schedule a 30-minute Google Meet with Elodie">
+      <p class="direct">
+        <a href="https://calendly.com/elodie-zoraxai/30min" target="_blank" rel="noopener noreferrer">Open in Calendly ↗</a>
+        <a id="email" href="mailto:elodie@zoraxai.com">elodie@zoraxai.com</a>
+      </p>
+      <div class="calendly-inline-widget" data-resize="true"
+           data-url="https://calendly.com/elodie-zoraxai/30min?background_color=0b1625&amp;text_color=f7f6ef&amp;primary_color=a8ede2"></div>
+    </section>
   </main>
 </body>
 </html>
