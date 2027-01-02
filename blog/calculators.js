@@ -48,9 +48,24 @@ function slots([available, length, gap]) {
   };
 }
 
-const calculators = { response, ads, slots };
-const ranges = {response:[600,120,120,60], ads:[5000,200,100,100], slots:[480,120,60]};
-const units = {response:['s','s','s','s'], ads:['USD','','',''], slots:['min','min','min']};
+function funding([spend, followUp, leads, funded]) {
+  if (funded > leads) {
+    return { error: 'Funded leads cannot exceed unique leads.' };
+  }
+  const total = spend + followUp;
+  const conversion = leads ? (100 * funded / leads).toFixed(2) + '%' : '—';
+  return {
+    value: funded ? dollar.format(total / funded) : '—',
+    label: funded ? 'Per funded loan' : 'No funded loans',
+    parts: [funded, leads - funded],
+    legend: ['Funded', 'Other leads'],
+    detail: 'Acquisition spend ' + dollar.format(total) + ' · Lead-to-funded rate ' + conversion
+  };
+}
+
+const calculators = { response, ads, slots, funding };
+const ranges = {funding:[10000,5000,250,25], response:[600,120,120,60], ads:[5000,200,100,100], slots:[480,120,60]};
+const units = {funding:['USD','USD','',''], response:['s','s','s','s'], ads:['USD','','',''], slots:['min','min','min']};
 
 for (const widget of document.querySelectorAll('[data-calc]')) {
   const kind = widget.dataset.calc;
